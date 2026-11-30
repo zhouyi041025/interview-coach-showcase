@@ -1,0 +1,21 @@
+# pnpm 配置
+#
+# 这个文件只为一件事:明确声明哪些依赖允许运行构建脚本。
+#
+# 为什么必须显式声明:
+#   pnpm 10+ 默认不信任依赖的 postinstall/install 脚本(供应链安全)。
+#   如果某个依赖带构建脚本却没被明确批准,pnpm 会报错并退出:
+#
+#     [ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: unrs-resolver@1.12.2
+#     Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+#
+#   本地因为已有 node_modules 看不出来,但在 CI 的干净环境里
+#   (Netlify / Vercel 构建)必然触发。实测 Netlify 三个站点全部卡在
+#   'Install dependencies' 阶段,就是这个原因。
+#
+# 之前这里是 false(明确拒绝构建),所以每次都报错。改成 true。
+#
+# unrs-resolver 是 eslint 用的原生模块,postinstall 负责准备对应平台的二进制。
+
+allowBuilds:
+  unrs-resolver: true

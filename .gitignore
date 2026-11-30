@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+coverage/
+.env*
+!.env.example
+*.pem
+*.key
+*.tsbuildinfo
+*.log
+.DS_Store
+.netlify/
+.vercel/
